@@ -1,0 +1,19 @@
+corpus:
+  name: fastapi
+  version: "0.115.0"
+chunking:
+  strategy: structure
+  max_tokens: 512
+retrieval:
+  methods: [bm25, dense]
+  embedding_provider: hash
+  top_k: 5
+  candidate_k: 50
+  filter_by: [corpus, version]
+  fusion: rrf
+  rrf_k: 60
+  # Requires the models extra and a local single-score cross-encoder directory.
+  reranker: cross_encoder
+  reranker_model: models/cross-encoder
+generation:
+  min_rerank: 0.5

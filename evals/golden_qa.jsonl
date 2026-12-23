@@ -1,0 +1,8 @@
+{"id":"dependency","question":"How do I declare a dependency using Depends()?","version":"0.115.0","expected_doc_urls":["dependencies.md"],"is_unanswerable":false,"notes":"Basic document lookup."}
+{"id":"query","question":"How do I validate query parameters using Query()?","version":"0.115.0","expected_doc_urls":["parameters.md#query-parameters"],"is_unanswerable":false,"notes":"Requires a specific subsection."}
+{"id":"path","question":"How does Path() set numeric limits on a path parameter?","version":"0.115.0","expected_doc_urls":["parameters.md#path-parameters"],"is_unanswerable":false,"notes":"Distinguish path and query parameters."}
+{"id":"error","question":"How do I return an HTTP error with HTTPException?","version":"0.115.0","expected_doc_urls":["errors.md"],"is_unanswerable":false,"notes":"Technical identifier."}
+{"id":"background","question":"When do background tasks run after a response is sent?","version":"0.115.0","expected_doc_urls":["background.md"],"is_unanswerable":false,"notes":"Timing of background work."}
+{"id":"shared-query","question":"Which sections describe shared query parameters and validation of query parameters?","version":"0.115.0","expected_doc_urls":["dependencies.md#shared-parameters","parameters.md#query-parameters"],"is_unanswerable":false,"notes":"Two distinct relevant targets."}
+{"id":"unknown-api","question":"How do I declare a dependency using MissingDependencyAPI()?","version":"0.115.0","expected_doc_urls":[],"is_unanswerable":true,"notes":"An unsupported symbol with overlapping vocabulary."}
+{"id":"wrong-version","question":"How do I declare a dependency using Depends()?","version":"0.90.0","expected_doc_urls":[],"is_unanswerable":true,"notes":"The supplied snapshot covers only 0.115.0."}

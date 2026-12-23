@@ -1,0 +1,15 @@
+corpus:
+  name: fastapi
+  version: 0.115.0
+chunking:
+  strategy: fixed
+  max_tokens: 512
+  overlap_tokens: 64
+retrieval:
+  methods:
+  - dense
+  embedding_provider: sentence_transformers
+  top_k: 5
+  embedding_model: models/all-MiniLM-L6-v2
+generation:
+  min_similarity: 0.2

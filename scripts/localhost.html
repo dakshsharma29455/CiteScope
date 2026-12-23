@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CiteScope · Local workspace</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.55 "Segoe UI",system-ui,sans-serif;color:#162f31;background:#f5f8f7;--green:#006f60;--line:#dae4e1;--muted:#536968}
+body,h1,h2,h3,p{margin:0}
+button,select,textarea{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}
+button,select{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:9px;background:white;padding:9px 15px;font-weight:600;font-size:14px}
+button:hover,select:hover{background:#edf6f3;border-color:#83bdb1}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid #53bb9e;outline-offset:3px}
+svg{display:block;flex:none}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.row,.brand,.nav,.actions,.chips{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.row,.actions{justify-content:space-between}
+.nav{height:68px;max-width:1140px;padding:0 28px;margin:auto;gap:32px}
+.brand{gap:10px;font-size:20px;letter-spacing:-.7px;font-weight:700}
+.nav a{font-size:14px;font-weight:600;color:var(--muted);text-decoration:none}
+.nav a:hover{color:var(--green)}
+.status{margin-left:auto;color:var(--green);font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
+.dot{width:7px;height:7px;border-radius:100%;background:#18a97c;box-shadow:0 0 0 4px #ddf6ed}
+main{max-width:1040px;margin:0 auto;padding:0 28px 60px}
+.intro{display:flex;align-items:center;justify-content:space-between;padding:42px 0 23px;gap:18px}
+h1{font-size:clamp(30px,4.2vw,42px);line-height:1.12;font-weight:650;letter-spacing:-1.7px;margin:10px 0 9px}
+.intro p,.sub,small,.metadata{color:var(--muted)}
+.tag{display:inline-flex;gap:7px;align-items:center;color:var(--green);font-size:12px;font-weight:650;letter-spacing:.3px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 3px 5px #1b403405}
+form.panel{padding:18px 20px;border-color:#b8d0ca;box-shadow:0 4px 18px #143a3210}
+form:focus-within{border-color:var(--green);box-shadow:0 0 0 3px #d0eee6}
+textarea{border:0;width:100%;resize:vertical;display:block;min-height:62px;outline:none!important;padding:0;margin-bottom:12px;font-size:18px;line-height:1.45;color:#173634}
+textarea::placeholder{color:#7b918e}
+select{padding:8px 8px;max-width:100%;font-size:14px}
+.primary{color:white;border-color:var(--green);background:var(--green);padding:10px 19px}
+.primary:hover{background:#00584d}
+.chips{gap:8px;margin:15px 0 0}
+.chips button{border-radius:24px;padding:6px 12px;font-size:13px;color:#315452;font-weight:500}
+.chips small{margin-right:4px}
+#activity,#notice{font-weight:500;margin-top:14px;color:var(--green)}
+#activity:not(:empty)::before{content:"";display:inline-block;vertical-align:middle;width:13px;height:13px;border:2px solid #b3ddd3;border-top-color:var(--green);border-radius:50%;animation:spin .8s linear infinite;margin-right:9px}
+@keyframes spin{to{transform:rotate(360deg)}}
+#notice.error{color:#a33626}
+#answer{padding:21px 24px;margin:22px 0;overflow-wrap:anywhere}
+#answer>p{font-size:16px;margin:12px 0;white-space:pre-wrap}
+#answer h3{margin:18px 0 8px;font-size:14px}
+blockquote{margin:10px 0;background:#f2f8f6;border-left:3px solid #209a82;padding:10px 15px}
+pre{font:13px/1.65 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f8f7;padding:16px;border-radius:8px;max-height:350px;overflow:auto}
+details{padding:11px 0;border-top:1px solid #e9eeec}
+summary{font-size:14px;font-weight:600;color:#26534d;overflow-wrap:anywhere}
+details p{margin:8px 0;font-size:14px}
+#evaluations{margin-top:40px;scroll-margin-top:22px}
+h2{font-size:23px;letter-spacing:-.7px;font-weight:650;line-height:1.35}
+.sub{font-size:14px;margin-top:4px}
+.results{margin:17px 0 10px;overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:13px 16px;border-bottom:1px solid #e5ece9}
+th{background:#edf3f1;color:#4d6460;font-size:12px;font-weight:600}
+tr:last-child td{border:0}
+td:first-child,th:first-child{text-align:left}
+td:first-child{font-weight:600}
+td strong{font-weight:650;color:var(--green)}
+.bar{display:inline-block;width:46px;height:5px;vertical-align:middle;margin-right:9px;border-radius:5px;background:#e5efeb;overflow:hidden}
+.bar i{display:block;height:100%;background:#15947e}
+td button{padding:4px 10px;font-size:12px;min-width:68px}
+#issues{margin-top:16px;padding:16px 22px}
+#issues h3{font-size:16px;margin:0 0 10px}
+@media(max-width:760px){.nav{padding:0 16px;gap:16px}.nav a{display:none}main{padding:0 16px 32px}.intro{padding:28px 0 20px}.art{display:none}form.panel{padding:14px}.actions{gap:8px}.actions select{max-width:55%;font-size:13px}.chips small{width:100%}#evaluations{margin-top:28px}th,td{padding:10px}.sub{font-size:13px}textarea{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="brand">
+    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="9" fill="#006f60"/>
+      <path d="M6 12 16 7 26 12 16 17Z" fill="#f5fffa"/>
+      <path d="m6 17 10 5 10-5M6 21l10 5 10-5" stroke="#8aefd1" stroke-width="2" stroke-linejoin="round" fill="none"/>
+    </svg>CiteScope
+  </div>
+  <a href="#ask">Ask docs</a><a href="#evaluations">Evaluations</a>
+  <div class="status"><span class="dot"></span>Local workspace</div>
+</div></header>
+<main>
+<section id="ask">
+  <div class="intro">
+    <div>
+      <span class="tag" id="version">LOCAL DOCUMENTATION</span>
+      <h1>Ask the <span id="corpus">FastAPI</span> docs</h1>
+      <p>Find a passage in your local snapshot and check its sources.</p>
+    </div>
+    <svg class="art" width="198" height="116" viewBox="0 0 198 116" aria-hidden="true">
+      <defs><pattern id="dots" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#b5d3ca"/></pattern></defs>
+      <rect x="1" y="12" width="190" height="99" fill="url(#dots)"/>
+      <g stroke="#237969" stroke-width="1.6" stroke-linejoin="round" transform="rotate(-9 92 60)">
+        <rect x="40" y="24" width="76" height="81" rx="6" fill="#aedfce"/>
+        <rect x="48" y="17" width="76" height="81" rx="6" fill="#dcf2e9"/>
+        <path d="M62 10h49l21 21v53a6 6 0 0 1-6 6H62a6 6 0 0 1-6-6V16a6 6 0 0 1 6-6Z" fill="white"/>
+        <path d="M111 10v21h21" fill="#b1e6d5"/>
+        <path d="M68 27h28M68 41h48M68 50h40M68 59h24M68 68h24" stroke-linecap="round" stroke-width="3"/>
+      </g>
+      <path d="m143 81 25 24" stroke="#13483e" stroke-linecap="round" stroke-width="9"/>
+      <circle cx="127" cy="65" r="25" fill="#c4f1e4" stroke="#13483e" stroke-width="4"/>
+      <path d="M113 63c1-6 5-10 11-12" stroke="white" stroke-width="5" stroke-linecap="round" fill="none"/>
+    </svg>
+  </div>
+  <form id="form" class="panel">
+    <textarea id="question" rows="2" maxlength="1500" aria-label="Documentation question" placeholder="How do I validate a query parameter?" required></textarea>
+    <div class="actions">
+      <select id="preset" aria-label="Retrieval preset">
+        <option value="baseline">Baseline</option><option value="structure">Structure</option>
+        <option value="hybrid">Hybrid</option><option value="hybrid_rerank" selected>Hybrid + rerank</option>
+      </select>
+      <button id="submit" class="primary" disabled>Ask docs
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
+      </button>
+    </div>
+  </form>
+  <div class="chips"><small>Try a question</small>
+    <button data-q="How do I use Depends() to declare a dependency?">Dependencies</button>
+    <button data-q="How do I disable automatic conversion of underscores to hyphens in HTTP headers?">Header conversion</button>
+    <button data-q="How do I raise an HTTPException?">Handling errors</button>
+  </div>
+</section>
+<div id="activity" role="status"></div><div id="notice" role="alert"></div>
+<section class="panel" id="answer" aria-live="polite" hidden></section>
+<section id="evaluations">
+  <div class="row">
+    <div><h2>Latest evaluation</h2><p class="sub" id="summary">Loading saved reports…</p></div>
+    <button id="run" disabled>
+      <svg width="15" height="15" viewBox="0 0 18 18" fill="none" stroke="#006f60" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M5 2.7v12.6L15 9z"/></svg>
+      Run all presets
+    </button>
+  </div>
+  <div class="panel results">
+    <table><thead><tr><th>Preset</th><th id="recall">Recall</th><th id="mrr">MRR</th><th>Precision</th><th>Citations</th><th>Relevance</th><th>Review</th></tr></thead>
+      <tbody id="scores"></tbody>
+    </table>
+  </div>
+  <small>Answers are extracted from documents. Relevance is estimated by word overlap.</small>
+  <div id="issues" class="panel" hidden></div>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const names = Object.fromEntries([...$('preset').options].map(o => [o.value,o.text]));
+function add(parent, tag, value) {
+  const el = document.createElement(tag);
+  if (value !== undefined) el.textContent = value;
+  parent.append(el);
+  return el;
+}
+async function api(path,data) {
+  const options = data ? {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)} : {};
+  const response = await fetch('/api/'+path,options);
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error);
+  return result;
+}
+function review(report) {
+  const box = $('issues');
+  box.hidden = false;
+  box.replaceChildren();
+  add(box,'h3',names[report.preset]+' · Flagged questions');
+  for(const {question,issues} of report.failures) {
+    const detail=add(box,'details');
+    add(detail,'summary',question);
+    for(const [layer,message] of Object.entries(issues)) add(detail,'p',layer.replaceAll('_',' ')+' — '+message);
+  }
+  if(!report.failures.length) add(box,'p','No issues recorded.');
+  box.scrollIntoView({block:'nearest'});
+}
+const percent = n => n == null ? '—' : +(n*100).toFixed(2)+'%';
+function display(state) {
+  $('corpus').textContent=state.corpus==='fastapi'?'FastAPI':state.corpus;
+  $('version').textContent='DOCUMENTATION   /   v'+state.version;
+  $('summary').textContent=state.questions+' questions · '+state.reports.length+' presets · Local evaluation';
+  $('scores').replaceChildren();
+  $('issues').hidden=true;
+  const k=state.reports[0]?.k;
+  if(k) { $('recall').textContent='Recall@'+k; $('mrr').textContent='MRR@'+k; }
+  for(const report of state.reports) {
+    const m=report.metrics, row=add($('scores'),'tr');
+    add(row,'td',names[report.preset]);
+    const cell=add(row,'td'), bar=add(cell,'span');
+    bar.className='bar';
+    add(bar,'i').style.width=percent(m.recall_at_k);
+    add(cell,'strong',percent(m.recall_at_k));
+    add(row,'td',m.mrr_at_k?.toFixed(3)??'—');
+    add(row,'td',percent(m.context_precision));
+    add(row,'td',percent(m.citation_validity_rate));
+    add(row,'td',percent(m.answer_relevance));
+    const detail=add(add(row,'td'),'button',report.failures.length+' flags');
+    detail.onclick=()=>review(report);
+  }
+}
+function showAnswer(result, preset) {
+  const box=$('answer'), a=result.answer;
+  box.replaceChildren();
+  box.hidden=false;
+  add(box,'small',names[preset]+' · Local extraction');
+  add(box,'h2',a.abstained?'Insufficient evidence':'Answer');
+  add(box,'p',a.answer);
+  if(a.refusal_reason) add(box,'p',a.refusal_reason);
+  for(const c of a.citations) {
+    const block=add(box,'blockquote');
+    add(block,'strong',c.marker+' '+c.doc_url);
+    add(block,'div',c.heading_path.join(' › '));
+    add(block,'p',c.quote);
+  }
+  if(result.hits.length) add(box,'h3','Retrieved passages · '+result.hits.length);
+  for(const hit of result.hits) {
+    const detail=add(box,'details');
+    add(detail,'summary',hit.rank+'. '+hit.chunk.doc_url+' · '+hit.source+' '+hit.score.toFixed(4));
+    add(detail,'p',hit.chunk.heading_path.join(' › '));
+    add(detail,'small',Object.entries(hit.source_scores).map(([name,score])=>name+' '+score.toFixed(4)).join('  /  '));
+    add(detail,'pre',hit.chunk.content);
+  }
+}
+function lock(value) {
+  for (const el of document.querySelectorAll('form button, #run, select, textarea, .chips button')) el.disabled=value;
+}
+async function run(path,data) {
+  lock(true);
+  const evaluating=path==='evaluate';
+  $('notice').textContent='';
+  $('notice').className='';
+  if(!evaluating) $('answer').hidden=true;
+  const info=evaluating?'This can take a few minutes.':'The first search loads the local models.';
+  $('activity').textContent=(evaluating?'Starting evaluation. ':'Searching. ')+info;
+  const timer=setInterval(async()=>{
+    try {
+      const s=await api('state');
+      if(s.status && $('activity').textContent) $('activity').textContent=s.status+' · '+info;
+    } catch {}
+  },2500);
+  try {
+    const result=await api(path,data);
+    if(evaluating) {
+      display(await api('state'));
+      $('notice').textContent='Evaluation complete. Saved '+result.file;
+    } else showAnswer(result,data.preset);
+  } catch(err) {
+    $('notice').className='error';
+    $('notice').textContent=err.message;
+  } finally {
+    clearInterval(timer);
+    $('activity').textContent='';
+    lock(false);
+  }
+}
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  if($('question').value.trim()) run('ask',{question:$('question').value,preset:$('preset').value});
+};
+$('question').onkeydown=e=>{
+  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('form').requestSubmit();}
+};
+for(const button of document.querySelectorAll('[data-q]')) button.onclick=()=>{
+  $('question').value=button.dataset.q;
+  $('form').requestSubmit();
+};
+$('run').onclick=()=>run('evaluate',{});
+lock(true);
+api('state').then(s=>{display(s);lock(false)}).catch(e=>{$('notice').textContent=e.message;});
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+# Python environments, builds and local tooling
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.vscode/
+.idea/
+.codex/
+.agents/
+.DS_Store
+Thumbs.db
+*.log
+
+# Credentials
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+
+# Local snapshots, downloaded weights and generated results
+/models/
+/data/raw/*
+!/data/raw/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+/evals/runs/*
+!/evals/runs/.gitkeep

@@ -1,0 +1,23 @@
+corpus:
+  name: fastapi
+  version: 0.115.0
+chunking:
+  strategy: structure
+  max_tokens: 512
+retrieval:
+  methods:
+  - bm25
+  - dense
+  embedding_provider: sentence_transformers
+  top_k: 5
+  candidate_k: 50
+  filter_by:
+  - corpus
+  - version
+  fusion: rrf
+  rrf_k: 60
+  reranker: cross_encoder
+  reranker_model: models/cross-encoder
+  embedding_model: models/all-MiniLM-L6-v2
+generation:
+  min_rerank: 0.5

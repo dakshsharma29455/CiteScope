@@ -1,0 +1,13 @@
+corpus:
+  name: fastapi
+  version: "0.115.0"
+chunking:
+  strategy: structure
+  max_tokens: 512
+retrieval:
+  methods: [dense]
+  embedding_provider: hash
+  top_k: 5
+  filter_by: [corpus, version]
+generation:
+  min_similarity: 0.2

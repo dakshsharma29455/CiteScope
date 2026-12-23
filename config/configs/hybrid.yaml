@@ -1,0 +1,18 @@
+corpus:
+  name: fastapi
+  version: "0.115.0"
+chunking:
+  strategy: structure
+  max_tokens: 512
+retrieval:
+  methods: [bm25, dense]
+  # For local semantic search, use sentence_transformers and set embedding_model
+  # to a directory containing a saved model. The hash provider needs no weights.
+  embedding_provider: hash
+  top_k: 5
+  candidate_k: 50
+  filter_by: [corpus, version]
+  fusion: rrf
+  rrf_k: 60
+generation:
+  min_similarity: 0.2
